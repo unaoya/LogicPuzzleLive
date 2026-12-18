@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>はじめての Lean ｜ 猫とひよこの論理パズル</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:85px}body{margin:0;background:#fffdf7;color:#213f39;font:17px/1.95 "Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;letter-spacing:.035em}header{position:sticky;top:0;background:#fffdf7f7;z-index:5;border-bottom:1px solid #dce6dc}nav,.hero,main,footer{max-width:1080px;margin:auto;padding:0 32px}nav,nav div,.row,.talk,.choice{display:flex;align-items:center;gap:16px}nav{justify-content:space-between;min-height:64px;font-size:14px;font-weight:bold}a{color:inherit;text-decoration:none}nav a:hover,footer a{text-decoration:underline;text-underline-offset:6px}nav b{color:#167359;font-size:18px}#bar{background:#209b77;height:3px;width:0}
+.cover{background:#d4f4e7;overflow:hidden}.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding-block:44px}.art{width:110%;margin-left:-5%}h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,5vw,64px);line-height:1.32;letter-spacing:.01em;color:#124f42;margin:10px 0 16px;font-weight:900}h1 span{display:block;font-size:.54em;margin-top:6px}small,.num{font-size:14px;font-weight:bold;color:#16664f;letter-spacing:.08em}.hero p{margin-bottom:22px}.next,button,select{display:inline-block;font:inherit;font-weight:bold;font-size:16px;padding:7px 17px;color:#135943;background:white;border:1px solid #8cb7a6;border-radius:12px;cursor:pointer}.next,button[aria-pressed=true]{color:white;background:#12654f;border-color:#12654f}.next:hover,button:hover{box-shadow:0 3px 0 #e7ad48}main,footer{max-width:840px}section{padding:56px 0;border-bottom:2px dashed #d4e3d8}h2{font-size:clamp(25px,4vw,34px);line-height:1.5;margin:5px 0 22px}h3{font-size:21px;margin:32px 0 8px}p+p{margin-top:14px}strong{background:linear-gradient(transparent 65%,#ffe6a1 0)}.rules{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:24px 0}.rules div,.pad{padding:20px 25px;background:#e7f6ef;border-radius:18px}.rules div+div{background:#fff0db}.rules b{display:block;font-size:20px}.face{width:96px;height:96px;flex:none}.talk{margin:24px 0}.talk p{background:white;border:2px solid #e0d9c8;border-radius:20px;padding:14px 22px;position:relative;font-size:19px;font-weight:bold}.talk p:before{content:"";position:absolute;top:calc(50% - 9px);left:-10px;background:white;border:solid #e0d9c8;border-width:0 0 2px 2px;width:15px;height:15px;transform:rotate(45deg)}.talk small{display:block}.pad{margin:20px 0 0}.row{flex-wrap:wrap;gap:10px;margin:12px 0}output{display:block;min-height:2em}.pad p{margin:6px 0}.choice{flex-wrap:wrap;font-size:16px}.choice label{display:flex;align-items:center;gap:8px}.choice svg{width:48px;height:52px}
+code,pre{font: .96em/1.7 Menlo,monospace;letter-spacing:0}code{background:#e6f2ed;border-radius:5px;padding:3px 5px;color:#135641}pre{background:#183c37;color:#fffdf0;padding:20px;border-radius:14px;overflow:auto;tab-size:2}pre b{color:#94e9ca}pre i{font-style:normal;color:#ffda83}details{background:#fff3d7;padding:12px 18px;border-radius:12px;margin-top:16px}summary{cursor:pointer;font-weight:bold}details p{padding:10px 0}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{text-align:left;padding:10px;border-bottom:1px solid #c9dfd4}th{color:#176551}td:first-child{white-space:nowrap}footer{text-align:center;padding-block:38px}li{margin-bottom:10px}ol,ul{padding-left:1.5em}
+@media(max-width:760px){nav,.hero,main{padding-inline:20px}nav{justify-content:center;min-height:48px}nav b{display:none}nav div{gap:14px;font-size:13px}.hero{grid-template-columns:1fr;padding-block:28px 10px}.art{width:100%;max-width:380px;margin:-4px auto 0}.hero p{margin-bottom:12px}.rules{grid-template-columns:1fr;gap:8px}.pad,.rules div{padding:15px}.face{width:68px;height:72px}.talk p{font-size:17px;padding:12px}.talk{gap:12px}body{font-size:16px}section{padding:36px 0}pre{font-size:13px;padding:12px}th,td{padding:7px 4px}h1{font-size:clamp(34px,10vw,46px)}}
+@media print{header,.next,button,footer,.row{display:none}.hero{grid-template-columns:60% 40%}.art{width:100%}body{font-size:12pt}section{padding:18px 0}pre,.pad,.talk,table,.rules{break-inside:avoid}pre{color:black;white-space:pre-wrap}pre b,pre i{color:black}h2,h3{break-after:avoid}}
+.leanweb{background:#12654f;color:white;padding:4px 14px;border-radius:10px;white-space:nowrap}
+@media(max-width:760px){nav{padding:6px 10px;gap:5px 12px;flex-wrap:wrap}nav div{gap:10px}.leanweb{font-size:13px;padding:2px 10px}}
+@media(max-width:400px){html{scroll-padding-top:98px}}
+
+main{max-width:910px}h2{letter-spacing:.01em}p,li,h2,h3{line-break:strict;overflow-wrap:anywhere}h2,h3{word-break:auto-phrase}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}.pagehead a{font-size:13px;color:#14694f;border-bottom:1px solid;white-space:nowrap}
+pre{font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0;tab-size:2}pre em{color:#c1d8d1;font-style:normal}pre i{color:#ffda83}
+.ask{padding:14px 20px;border-left:5px solid #edb551;background:#fff2d3;margin:18px 0;border-radius:0 14px 14px 0}.ask b{color:#81520d;margin-right:12px}
+.answer{background:#edf6f2;padding:12px 18px;margin-bottom:14px}.answer p{padding:0}summary{color:#145643}details[open] summary{margin-bottom:10px}
+.index{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin:18px 0}.index a{border-bottom:1px solid #c7dfd4;font-weight:bold;padding:4px 0;font-size:15px}.index span{font:14px Menlo;color:#11755b;margin-right:12px}
+.index a:hover{color:#168567}.printonly{display:none}.out{border-left:4px solid #48a486;padding:10px 14px;margin:10px 0 16px;background:#edf6f2;font:15px/1.65 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){pre,.out{font-size:13px}pre{overflow:auto;white-space:pre}pre em{white-space:pre-wrap}.index{grid-template-columns:1fr}.num{font-size:12px}.pagehead a{font-size:12px}.answer{padding:10px}.pagehead{flex-wrap:wrap}code{overflow-wrap:anywhere}.pagehead a{font-size:11.5px}}
+@page{size:A4;margin:16mm 17mm 17mm;@bottom-left{content:'はじめての Lean　 /　 猫とひよこの論理パズル';font:9pt sans-serif;color:#38695b}@bottom-right{content:counter(page);font:10pt Menlo;color:#38695b}}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font:11.5pt/1.72 "Hiragino Sans",sans-serif;letter-spacing:.015em}header,.next,footer,.screen,.pagehead a,button{display:none!important}.printonly{display:block}.hero,main{max-width:none;padding:0}.cover{border-radius:18px;margin-bottom:20px}.hero{padding:20px 24px;grid-template-columns:57% 43%}.hero p{font-size:10pt;margin:0}.art{margin:0;width:104%}h1{font-size:35px;margin:8px 0}h1 span{font-size:20px}
+ section{break-before:page;padding:0;border:none}section:first-child{break-before:auto}.pagehead{padding-bottom:7px;border-bottom:2px solid #78cdb9;margin-bottom:14px}.num{font-size:10pt}h2{font-size:20pt;line-height:1.38;margin:0 0 14px}h3{font-size:14pt;margin:18px 0 5px}p+p{margin-top:9px}
+ pre[data-block="44"],pre[data-block="47"]{font-size:9.5pt}pre,.out{font:10pt/1.48 Menlo,monospace;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;padding:11px 14px;overflow:visible}pre{color:#fffdf0;border-radius:10px}pre b{color:#94e9ca}pre i{color:#ffda83}details.answer{background:none;margin:10px 0;padding:0}summary{display:none}details::details-content{content-visibility:visible;display:block}.rules{margin:12px 0}.rules div,.pad,.ask{padding:10px 15px;margin:10px 0}.rules b{font-size:13pt}.talk{margin:12px 0}.face{height:78px;width:78px}.talk p{padding:9px 18px;font-size:13pt}.index{margin:10px 0;gap:3px 24px}.index a{font-size:10.5pt;padding:3px 0}.index span{font-size:10pt}
+ #island .pagehead{display:none}#island p{font-size:10.5pt;line-height:1.62}#island h2{font-size:17pt;margin:6px 0}#island h3{margin:7px 0 0}#island .rules{margin:3px 0}#island .rules div{margin:4px 0;padding:7px 14px}#island .index{gap:0 24px;margin:7px 0}#island .index a{line-height:1.55;padding:3px 0}#island .printonly a{text-decoration:underline;color:#16664f}
+ 
+}
+@media screen{
+ .pair{margin:18px 0;background:#183c37;border-radius:14px;padding-top:12px}
+ .pair pre{margin:0;padding-top:10px}
+ .pair[data-mode=tactic] .term,.pair[data-mode=term] .tac{display:none}
+ .switcher{margin-left:12px;position:relative;display:inline-grid;grid-template-columns:1fr 1fr;border-radius:22px;background:#0e2d29;padding:3px}
+ .switcher:before{content:"";position:absolute;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);background:#a6ead2;border-radius:20px;transition:transform .18s}
+ .pair[data-mode=term] .switcher:before{transform:translateX(100%)}
+ .switcher button{position:relative;background:transparent;box-shadow:none;color:#d9f5eb;border:none;border-radius:22px;font-size:13px;padding:5px 14px;line-height:1.6}
+ .switcher button[aria-pressed=true]{color:#0b4336}
+ .switcher button:focus-visible{outline:2px solid #ffda83}
+ .switcher button:hover{text-decoration:underline}
+}
+@media print{
+ .switcher{display:none}
+ .pair{break-inside:avoid;margin:8px 0}
+ .variant{display:grid;grid-template-columns:82px minmax(0,1fr);background:#183c37;color:white;align-items:start}
+ .tac{border-radius:9px 9px 0 0}
+ .term{border-top:1px solid #61837a;border-radius:0 0 9px 9px}
+ .variant pre{background:none;margin:0;padding:8px 10px 8px 0;font:9.3pt/1.36 Menlo,monospace}
+ .tag{font:bold 8.4pt/1.5 sans-serif;color:#94e9ca;text-align:center;padding-top:8px}
+ .term .tag{color:#ffda83}
+ section:not(#island){font-size:11pt;line-height:1.62}
+ h3{margin-top:12px}
+ .pad,.ask,.out{margin:7px 0;padding:8px 12px}
+}
+@media print{
+ #predicate pre,#predicate .out{margin-block:5px;padding-block:6px}
+ #predicate .variant pre{margin:0}
+ #predicate .tag{padding-top:6px}
+}
+@media print{#different .talk{margin:4px 0}#different .face{height:52px;width:52px}#different .talk p{padding:4px 12px}#different p{line-height:1.55}#different h3{margin-top:9px}}.syntax{border-left:4px solid #48a486;padding:10px 14px;margin:12px 0;background:#f3faf6}.syntax b{color:#125842}@media print{#lean p{line-height:1.5}#lean h3{margin-top:9px}#lean .out{padding-block:5px}#lean .syntax{padding:7px 12px;margin:7px 0}#lean .syntax p+p{margin-top:6px}}.chat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0;break-inside:avoid}
+.voice{display:flex;align-items:center;gap:8px;--paper:#fff2cd;--ink:#845512}
+.voice.cat{--paper:#e3f5ee;--ink:#17614e}
+.voice svg{width:65px;height:68px;flex:none;transform:rotate(-7deg)}
+.voice:nth-child(2) svg{transform:rotate(6deg)}
+.voice p{background:var(--paper);position:relative;padding:11px 15px;border-radius:16px;font-size:15.5px;line-height:1.65;letter-spacing:.01em}
+.voice p:before{content:"";position:absolute;top:calc(50% - 8px);left:-7px;border:8px solid transparent;border-left:0;border-right:9px solid var(--paper)}
+.speaker{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media screen and (max-width:800px){.chat{grid-template-columns:1fr;gap:8px}.voice:nth-child(2){flex-direction:row-reverse}.voice:nth-child(2) p:before{left:auto;right:-7px;transform:rotate(180deg)}.voice svg{width:54px;height:58px}.voice p{font-size:15px}}
+@media print{
+ .chat{gap:10px;margin:8px 0}
+ .voice svg{width:49px;height:52px}
+ .voice p,#lean .voice p,#different .voice p{font-size:10pt;line-height:1.45;padding:6px 9px;border-radius:10px}
+ .talk{margin:7px 0}.face{height:62px;width:62px}
+ #lean .out,.out{padding-block:5px}
+ section:not(#island) .pagehead{margin-bottom:10px}
+ section:not(#island) h2{margin-bottom:9px}
+ #both .rules,#or .rules{margin:5px 0}
+ #both .rules div,#or .rules div{margin:3px 0}
+}
+@media print{#lean .syntax p+p{margin-top:4px}#lean .syntax{margin:5px 0}#lean h3{margin-top:7px}}
+</style>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="eyes" fill="#432e23" stroke="none"><ellipse cx="-26" ry="8" rx="6"/><ellipse cx="26" ry="8" rx="6"/><g fill="white"><circle cx="-28" cy="-3" r="2"/><circle cx="24" cy="-3" r="2"/></g><g fill="#f08f6d"><ellipse cx="-42" cy="12" rx="9" ry="5"/><ellipse cx="42" cy="12" rx="9" ry="5"/></g></g>
+<g id="cat" stroke="#543928" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#ffa84e" d="M-74 -14 Q-86 -92 -66 -82 L-29 -56 Q0 -65 29 -56 L65 -82 Q85 -94 74 -14 C101 76 -101 76 -74 -14Z"/>
+<path fill="#ffbd9b" stroke="none" d="M-64 -30L-67 -68L-43 -49 M64 -30L67 -68L43 -49"/>
+<path fill="#fff5de" stroke="none" d="M-70 20Q-52 -2 -25 0Q-12 1 0 -13Q12 1 25 0Q52 -2 70 20C45 62 -45 62 -70 20"/>
+<path stroke="#cd6e31" stroke-width="7" d="M-70 -10l10 4M70 -10l-10 4M0 -38v15M-16 -38l4 10M16 -38l-4 10"/>
+<use href="#eyes"/><path fill="none" d="M-13 15Q-6 24 0 13Q6 24 13 15"/><path fill="none" stroke-width="2.7" d="M-54 9Q-75 3 -96 4M-54 16Q-77 18 -93 25M54 9Q75 3 96 4M54 16Q77 18 93 25"/><path fill="#73422e" d="M-5 7H5L0 12Z"/>
+<g transform="rotate(-9)"><circle cy="-100" r="8" fill="#85532c"/><path fill="#bd8854" d="M-60 -50Q-55 -99 0 -96Q55 -99 60 -50Z"/><path fill="none" stroke="#936034" stroke-width="3" d="M-32 -54Q-33 -83 0 -96Q33 -83 32 -54M-50 -73H50M-55 -62H55"/><path fill="#e2b079" d="M-62 -50Q0 -66 62 -50Q55 -30 0 -38Q-55 -30 -62 -50Z"/></g></g>
+<g id="chick" stroke="#543928" stroke-width="4" stroke-linejoin="round"><path fill="#ffda54" d="M-65 0Q-64 -49 -14 -54Q-32 -78 -4 -66Q16 -90 12 -55Q65 -50 65 0C65 74 -65 74 -65 0Z"/><use href="#eyes"/><path fill="#ff902e" d="M-13 9Q0 -5 13 9Q0 24 -13 9Z"/></g>
+</defs></svg>
+<header><nav><b>はじめての Lean</b><div><a href="#island">島のルール</a><a href="#lean">Lean</a><a href="#table">性格</a><a href="#a">問 4(a)</a><a href="#b">問 4(b)</a></div><a class="leanweb" href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer" aria-label="Lean Web を新しいタブで開く">Lean Web ↗</a></nav><div id="bar"></div></header>
+<div class="cover"><div class="hero">
+<div><small>入門ライブ　／　約 2 時間</small>
+<h1>はじめての Lean<span>猫とひよこの論理パズル</span></h1>
+<p>島の猫は、こう言えるでしょうか。<br>「私は嘘つきだ」<br>理由を一緒に考えてみましょう。</p>
+<a class="next" href="#island">島へ出発する　↓</a></div>
+<svg class="art" viewBox="0 0 500 355" role="img" aria-label="小さな島で、探偵帽をかぶった茶トラ猫が虫めがねを持ち、黄色いひよこが首をかしげています。">
+<circle cx="248" cy="177" r="159" fill="#f6ffe8"/>
+<path fill="white" d="M12 114q0 -24 25 -22q14 -42 46 -10q36 -6 35 32ZM324 69q3 -24 26 -20q13 -46 53 -13q35 -5 36 33Z"/>
+<ellipse cx="250" cy="292" rx="244" ry="47" fill="#78cdb9"/><ellipse cx="249" cy="283" rx="220" ry="39" fill="#fff9e6"/><ellipse cx="249" cy="281" rx="211" ry="35" fill="#ffdf98"/>
+<g stroke="#543928" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+<path fill="#86bb78" d="M52 273Q5 202 74 241Q55 159 98 211Q111 161 121 261ZM420 270Q475 210 423 228Q449 185 405 210L386 266Z"/>
+<ellipse cx="163" cy="284" rx="82" ry="9" fill="#edbb6b" stroke="none"/>
+<path fill="#ffa84e" d="M146 254C105 274 97 244 97 221C97 204 74 201 70 219C62 270 101 297 146 276Z"/>
+<path stroke="#cd6e31" stroke-width="7" fill="none" d="M74 234Q84 229 94 231M80 253Q87 246 96 246"/>
+<path fill="#ffa84e" d="M128 216Q119 245 128 266L139 277H198Q219 258 208 218Z"/>
+<ellipse cx="169" cy="252" rx="29" ry="22" fill="#fff5de" stroke="none"/>
+<path fill="#fff5de" d="M123 280C123 257 161 252 164 279C165 293 123 293 123 280ZM174 279C177 252 215 257 215 280C215 293 173 293 174 279Z"/>
+<path stroke-width="2.5" stroke="#a67550" fill="none" d="M136 288q-1 -4 1 -7M146 289v-7M192 289v-7M202 288q1 -4 -1 -7"/>
+
+<path fill="#ad7448" d="M130 175L105 233Q171 258 233 232L208 173Z"/><path fill="#d9a46a" d="M115 184L145 222L171 195L197 222L223 184Z"/><circle cx="171" cy="218" r="6" fill="#ffdb71"/>
+<ellipse cx="124" cy="237" rx="13" ry="17" fill="#ffae58" transform="rotate(20 124 237)"/>
+<use href="#cat" transform="translate(163 141) rotate(-5) scale(1.09)"/>
+<path d="M215 253L246 214" stroke-width="12"/><g transform="translate(-5 5)"><circle cx="255" cy="198" r="30" fill="#a6e5db"/><circle cx="255" cy="198" r="23" fill="#eafffd"/><path d="M242 197q1 -9 11 -12" fill="none" stroke="#86cdc4" stroke-width="5"/></g><ellipse cx="224" cy="237" rx="15" ry="16" fill="#ffae58"/>
+<path d="M330 255v23l-14 4m53 -27v23l14 4" stroke-width="7" fill="none"/>
+<ellipse cx="350" cy="230" rx="58" ry="43" fill="#ffda54"/><path d="M388 198L318 257" stroke="#996032" stroke-width="10"/><rect x="300" y="235" width="46" height="35" rx="8" fill="#be7740"/><path d="M301 247L323 254L345 247" fill="none"/>
+<use href="#chick" transform="translate(353 183) rotate(-10)"/>
+<path fill="#ffda54" d="M405 248Q433 224 408 199Q379 193 395 233"/>
+<path d="M427 112q-2 -26 21 -20q18 7 -1 23l-2 8m1 12v1" stroke="#206551" stroke-width="8" fill="none"/>
+<path d="M48 309h32m323 7h39M259 331h25" stroke="white"/></g></svg></div></div>
+<main><section id="island"><div class="pagehead"><div class="num">00　島のルール</div></div><h2>猫のひとことを、どこまで信じていい？</h2><p>ある島に、猫、ひよこ、梅崎の三人が住んでいます。一人ひとりの性格は、次のどちらかに決まっています。</p><div class="rules"><div><b>正直者</b>いつも本当のことを言います。</div><div><b>嘘つき</b>いつも嘘をつきます。</div></div><p>今日の目標は、猫が「私は嘘つきだ」と言えるかどうかを、自分の言葉で説明し、その説明を Lean（リーン）で確かめることです。時間に余裕があれば二問目に進みます。色付きの会話は、ふたりが Lean を勉強する場面です。パズルの手がかりには入りません。</p><h3>今日の道順</h3><div><div class="index"><a href="#lean"><span>01</span>計算と証明</a><a href="#people"><span>02</span>住人の型</a><a href="#different"><span>03</span>同じ型と別人</a><a href="#table"><span>04</span>性格を決める関数</a><a href="#hidden"><span>05</span>未知の性格</a><a href="#prop"><span>06</span>命題とその証明</a><a href="#predicate"><span>07</span>命題を作る関数</a><a href="#both"><span>08</span>性格の場合分け</a><a href="#not"><span>09</span>否定の使い方</a><a href="#said"><span>10</span>「言った」とは</a><a href="#words"><span>11</span>発言の証拠</a><a href="#rules"><span>12</span>二つのルール</a><a href="#math"><span>13</span>ルールの使い方</a><a href="#clash"><span>14</span>矛盾を見つける</a><a href="#birds"><span>15</span>ひよこの話</a><a href="#a"><span>16</span>問題 4(a)</a><a href="#b"><span>17</span>問題 4(b1)</a><a href="#or"><span>18</span>「または」の練習</a><a href="#b2"><span>19</span>問題 4(b2)</a></div></div><p class="printonly">ブラウザで一緒に書くには <a href="https://live.lean-lang.org/"><b>Lean Web</b></a> を開きます。二つの書き方が並ぶところは、どちらか一つを入力します。</p><div class="screen pad">上の「Lean Web」は自分で書くための入口です。コードの上で「タクティク」と「ターム」を切り替えられます。各節のリンクは、選んだ書き方でその節までのコードを証明例も含めて開きます。</div></section>
+<section id="lean"><div class="pagehead"><div class="num">01　計算と証明</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>「いくつ？」と「なぜそう言える？」</h2><p>まずは計算だけです。Lean に「1 + 1 はいくつ？」と聞いてみましょう。</p><pre data-block="0"><b>#reduce</b> 1 + 1</pre><div class="out"><code>2</code></div><p><code>#reduce</code> は計算を頼む指示です。答えの <code>2</code> が出ました。</p><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>もう 2 って出たよ。これで証明も終わり？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>計算はできたね。次は「答えは 2 だ」って、ぼくたちが示す番だよ。</p></div></aside><h3>今度は、答えが 2 だと証明しよう</h3><p>「1 + 1 = 2」とその証明を書いて、Lean に確かめてもらいましょう。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="1"><b>theorem</b> kantan : 1 + 1 = 2 := <b>by</b>
+  <i>exact</i> rfl</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="1"><b>theorem</b> kantan : 1 + 1 = 2 := rfl</pre></div></div><h3>どこを自分で変えていいの？</h3>
+<div class="syntax">
+<p><b>書き方が決まっているところ</b>　<code>theorem</code> で定理を書き始め、<code>:</code> の後に示したいこと、<code>:=</code> の後に証明を書きます。名前を付けずに試すときは <code>example</code> を使います。<code>#reduce</code> や <code>#check</code> も、Lean に頼みごとをする決まった書き方です。</p>
+<p><b>自分で付ける名前</b>　<code>kantan</code> はこの定理に付けた名前です。ここだけを <code>tashizan</code> に変えても通ります。自分で作る項にも名前を付けられます。</p>
+<p><b>使いたいものを選ぶところ</b>　数字や <code>+</code>、<code>=</code> を組み合わせて式を作ります。<code>exact</code> はタクティクの名前、<code>rfl</code> は計算して左右が同じになる等式の証明です。どちらも Lean にある名前です。</p>
+</div>
+<p>空白にも役割があります。<code>theorem kantan</code> の間を詰めると、一つの名前になってしまいます。<code>by</code> の次の行は、少し右に下げて書きましょう。</p><h3>二つの書き方を見比べよう</h3><p>タームでは証明の <code>rfl</code> を直接書きます。タクティクでは <code>by</code> の後に指示を書きます。</p><div class="out">⊢ 1 + 1 = 2</div><p>Lean Web で <code>by</code> の直後にカーソルを置くと、<code>⊢</code> の右に示したいこと（ゴール）が出ます。<code>exact rfl</code> で「この証明を使って」と指示すると、ゴールが消えます。</p><div class="pad">Lean に渡す式を<b>項（ターム）</b>といいます。<code>rfl</code> も項です。どちらの書き方でも、Lean はできあがった項が求めた型を持つか調べます。</div></section>
+<section id="people"><div class="pagehead"><div class="num">02　住人の型</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>「住人を一人挙げてください」</h2><p>まず、島の住人として使える名前を決めます。<code>inductive</code> を使って、縦棒の後ろに候補を一つずつ並べます。</p><pre data-block="2"><b>inductive</b> Junin <b>where</b>
+  | Neko
+  | Hiyoko
+  | Umezaki</pre><p><code>Junin</code> も <code>Neko</code> も、自分で付けた名前です。<code>Junin</code> は型、<code>Neko</code> はその型を持つ項です。間のドット <code>.</code> は名前の区切りです。<code>Junin.Neko</code> を「住人の中の猫」と読んで、<code>#check</code> で型を尋ねましょう。</p><pre data-block="3"><b>#check</b> Junin
+<b>#check</b> Junin.Neko
+<b>#check</b> Junin.Hiyoko
+<b>#check</b> Junin.Umezaki</pre><div class="out">Junin : Type
+Junin.Neko : Junin
+Junin.Hiyoko : Junin
+Junin.Umezaki : Junin</div><p><code>:</code> は「左の項は、右の型を持つ」と読みます。猫もひよこも同じ住人の型です。住人という型そのものにも型があって、ここでは <code>Type</code> と表示されます。</p><h3>今度は、型のほうから考える</h3><p><code>example</code> を使うと、名前を付けずに式を試せます。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="4"><b>example</b> : Junin := <b>by</b>
+  <i>exact</i> Junin.Neko</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="4"><b>example</b> : Junin := Junin.Neko</pre></div></div><p>求められた型は <code>Junin</code>。「住人を一人挙げてください」という注文です。答えを直接書くと <code>Junin.Neko</code>。タクティクでは <code>exact</code> でその答えを渡します。</p><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>猫のところ、ぼくの名前でもいいの？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>ひよこも住人だよね。じゃあ、数字の 2 を書いたらどうなるかな？</p></div></aside><div class="pad">ここで渡したのは住人です。前の節で渡したのは等式の証明です。どちらも、求められた型に合う項を一つ渡す、という同じ操作でした。</div></section>
+<section id="different"><div class="pagehead"><div class="num">03　同じ型と別人</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>猫とひよこは、同じ住人？</h2><p>猫とひよこは、住人を作るときに別々の選択肢にしました。</p><h3>もし同じだとしたら</h3><p>「猫とひよこが同じ住人だ」と仮に考えてみます。そこから矛盾が出れば、最初の仮定がおかしかったとわかります。</p><p>Lean では、決して成り立たない命題を <code>False</code> と書きます。仮定から <code>False</code> を証明することが、「矛盾を示す」ということです。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="5"><b>example</b> (h : Junin.Neko = Junin.Hiyoko) : False := <b>by</b>
+  <i>contradiction</i></pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="5"><b>example</b> (h : Junin.Neko = Junin.Hiyoko) : False := <b>nomatch</b> h</pre></div></div><p>上の行が仮定 <code>h</code>、下の行がゴールです。</p><div class="out">h : Junin.Neko = Junin.Hiyoko
+⊢ False</div><p><code>contradiction</code> は、仮定の中から矛盾を探す指示です。</p><p>タームの <code>nomatch h</code> も見てみましょう。等しさの証拠を作る基本の形は、最初に使った <code>rfl</code> です。猫と猫なら使えます。猫とひよこでは左右が一致しないので、<code>h</code> に当てはまる場合が一つもありません。これを <code>nomatch h</code> と書きます。</p><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>猫もぼくも Junin だよ。それなら同じってこと？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>同じクラスに二人いても、同じ人にはならないよね。</p></div></aside><h3>発展　「等しくない」と書くと</h3><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="6"><b>example</b> : Junin.Neko ≠ Junin.Hiyoko := <b>by</b>
+  <i>intro</i> h
+  <i>contradiction</i></pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="6"><b>example</b> : Junin.Neko ≠ Junin.Hiyoko := <b>fun</b> h =&gt; <b>nomatch</b> h</pre></div></div><p><code>≠</code> は「もし等しければ矛盾する」という意味です。<code>intro h</code> と <code>fun h =></code> は、どちらも「もし同じなら」という仮定に <code>h</code> と名前を付けます。</p><div class="pad">住人の宣言からわかるのは、三人が互いに別人で、これで全員だということです。猫がどんな性格なのかは、まだ書いていません。</div></section>
+<section id="table"><div class="pagehead"><div class="num">04　性格を決める関数</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>一人選ぶと、性格が一つ決まる</h2><p>「だれ？」に答える型を作ったので、今度は「どんな性格？」に答える型を作ります。住人のときと同じように、型を予想してから確かめます。</p><pre data-block="7"><b>inductive</b> Seikaku <b>where</b>
+  | Shojiki
+  | Usotsuki</pre><pre data-block="8"><b>#check</b> Seikaku
+<b>#check</b> Seikaku.Shojiki
+<b>#check</b> Seikaku.Usotsuki</pre><h3>練習用の名簿を作る</h3><p>たとえば、猫とひよこは正直者で、梅崎は嘘つきとします。これは練習用の一例です。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="9"><b>def</b> seikakuRei (j : Junin) : Seikaku := <b>by</b>
+  <i>cases</i> j <b>with</b>
+  | Neko    =&gt; <i>exact</i> .Shojiki
+  | Hiyoko  =&gt; <i>exact</i> .Shojiki
+  | Umezaki =&gt; <i>exact</i> .Usotsuki</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="9"><b>def</b> seikakuRei (j : Junin) : Seikaku :=
+  <b>match</b> j <b>with</b>
+  | .Neko    =&gt; .Shojiki
+  | .Hiyoko  =&gt; .Shojiki
+  | .Umezaki =&gt; .Usotsuki</pre></div></div><p><code>def</code> で <code>seikakuRei</code> という名前を付けました。かっこの中で住人を一人、<code>j</code> という名前で受け取ります。返すのは性格です。こうして入力から出力を決めるものを<b>関数</b>と呼びます。</p><p><code>cases</code> でも <code>match</code> でも、住人を三通りに分けます。猫の行を見比べましょう。<code>cases</code> では場合の名前が <code>Neko</code>、<code>match</code> では住人を <code>.Neko</code> と書きます。これは <code>Junin.Neko</code> の略です。</p><pre data-block="10"><b>#check</b> seikakuRei
+<b>#check</b> seikakuRei .Neko
+<b>#reduce</b> seikakuRei .Neko
+<b>#reduce</b> seikakuRei .Hiyoko
+<b>#reduce</b> seikakuRei .Umezaki</pre><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>あれ？　正直者が二人もいていいの？</p></div><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>猫の行を見てみよう。猫一人に、性格が二つ書いてあるかな？</p></div></aside></section>
+<section id="hidden"><div class="pagehead"><div class="num">05　未知の性格</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>決まっていても、まだわからない</h2><p>練習用の名簿では、猫の行を読めば性格がわかりました。計算で左右が同じになるので、最初の足し算と同じ証明が使えます。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="11"><b>example</b> : seikakuRei .Neko = .Shojiki := <b>by</b>
+  <i>exact</i> <i>rfl</i></pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="11"><b>example</b> : seikakuRei .Neko = .Shojiki := rfl</pre></div></div><h3>本番の名簿を伏せてみる</h3><p>本番でも、住人の性格は一人ずつ決まっています。でも、どの人が正直者かは私たちにはわかりません。そこで、中身を書かずに関数の名前と型だけを用意します。</p><pre data-block="12"><b>axiom</b> Junin.seikaku (j : Junin) : Seikaku</pre><pre data-block="13"><b>#check</b> Junin.seikaku .Neko
+<b>#reduce</b> Junin.seikaku .Neko</pre><div class="out">Junin.Neko.seikaku : Seikaku
+Junin.Neko.seikaku</div><p><code>axiom</code> は、ここでは「こういう関数があると約束します」という宣言です。計算を頼んでも、今度は猫の性格のまま止まります。<code>Junin.Neko.seikaku</code> は、入力した式を Lean が別の順で表示したものです。</p><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>あれ、何度計算しても猫の性格が出てこないよ。</p></div><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>練習の名簿には答えを書いたよね。本番の名簿にも書いたっけ？</p></div></aside><h3>「猫の性格」に、ひとこと足す</h3><pre data-block="14"><b>#check</b> Junin.seikaku .Neko = .Shojiki
+<b>#check</b> Junin.seikaku .Neko = .Usotsuki</pre><p>上は「猫は正直者だ」、下は「猫は嘘つきだ」です。どちらの型も <code>Prop</code> と出ます。本当かどうかを問える文を<b>命題</b>と呼びます。<code>Prop</code> はその命題の型です。</p><div class="pad">「猫の性格」は、正直者か嘘つきのどちらかを指します。「猫の性格は正直者だ」と最後まで言うと、ひとつの命題になります。</div></section>
+<section id="prop"><div class="pagehead"><div class="num">06　命題とその証明</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>間違った文にも型がある？</h2><p>一つ前の節では、猫の性格がわからなくても二つの命題を書けました。では、はっきり間違っている文はどうでしょう。</p><pre data-block="15"><b>#check</b> 1 + 1 = 2
+<b>#check</b> 1 + 1 = 3</pre><div class="out">1 + 1 = 2 : Prop
+1 + 1 = 3 : Prop</div><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>1 + 1 = 3 も Prop だって。Lean が丸をくれたの？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>「どんな型？」って聞いたんだよ。「本当？」って聞いたらどうなるかな。</p></div></aside><p>どちらも命題です。ここで確認したのは「どんな型の式か」です。実際に証明を渡したらどうなるか、試してみましょう。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="16"><b>example</b> : 1 + 1 = 2 := <b>by</b>
+  <i>exact</i> <i>rfl</i></pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="16"><b>example</b> : 1 + 1 = 2 := rfl</pre></div></div><h3>わざと一か所だけ変えてみる</h3><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="17"><b>example</b> : 1 + 1 = 3 := <b>by</b>
+  <i>exact</i> <i>rfl</i></pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="17"><b>example</b> : 1 + 1 = 3 := rfl</pre></div></div><p>今度は左が 2、右が 3 になります。左右が同じという証明を渡しても、ゴールに合いません。赤い線が出たら、元の 2 に戻してみましょう。</p><p class="screen"><small>この失敗例は各節の Lean Web リンクから除いています。試すときだけ書き加えてください。</small></p><h3>命題そのものを型として使う</h3><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="18"><b>example</b> (h : Junin.seikaku .Neko = .Shojiki) :
+    Junin.seikaku .Neko = .Shojiki := <b>by</b>
+  <i>exact</i> h</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="18"><b>example</b> (h : Junin.seikaku .Neko = .Shojiki) :
+    Junin.seikaku .Neko = .Shojiki := h</pre></div></div><p><code>h</code> は「猫は正直者だ」という文の証明として、ここで仮に受け取ったものです。求められた証明はそのまま <code>h</code> です。タクティクなら <code>exact h</code> で終わります。</p><div class="pad"><b>命題の型は <code>Prop</code>。証明の型は、その命題。</b><br>「猫は正直者だ」という命題を作ることと、その証明を持っていることを区別しましょう。</div></section>
+<section id="predicate"><div class="pagehead"><div class="num">07　命題を作る関数</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>「〇〇は嘘つきだ」の空欄を埋める</h2><p>まず、本番の猫について「猫は嘘つきだ」という文に短い名前を付けます。こうすると何度でも同じ文を呼び出せます。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="19"><b>def</b> nekoWaUsotsuki : Prop := <b>by</b>
+  <i>exact</i> Junin.seikaku .Neko = .Usotsuki</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="19"><b>def</b> nekoWaUsotsuki : Prop := Junin.seikaku .Neko = .Usotsuki</pre></div></div><pre data-block="20"><b>#check</b> nekoWaUsotsuki
+<b>#print</b> nekoWaUsotsuki</pre><p><code>#check</code> は型を、<code>#print</code> は名前を付けた中身を見せてくれます。この名前を付けた時点では、猫が嘘つきだという証明はありません。</p><h3>人を入れ替えて文を作る</h3><p>ここだけ練習用の名簿に戻ります。「〇〇は嘘つきだ」の空欄に住人を入れて、命題を作る関数です。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="21"><b>def</b> usotsukiRei (j : Junin) : Prop := <b>by</b>
+  <i>exact</i> seikakuRei j = .Usotsuki</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="21"><b>def</b> usotsukiRei (j : Junin) : Prop := seikakuRei j = .Usotsuki</pre></div></div><pre data-block="22"><b>#check</b> usotsukiRei
+<b>#check</b> usotsukiRei .Umezaki
+<b>#reduce</b> (types := true) usotsukiRei .Umezaki</pre><p>最後の行の <code>(types := true)</code> は、命題の中まで計算する指定です。梅崎の行を読むと、左右はこうなります。</p><div class="out">Seikaku.Usotsuki = Seikaku.Usotsuki</div><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>梅崎の行、左右が同じになったよ。何を渡せばいい？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>足し算のときに使った証明、覚えてる？　猫の行でも試そうよ。</p></div></aside><details class="answer"><summary>証明を開く</summary><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="23"><b>example</b> : usotsukiRei .Umezaki := <b>by</b>
+  <i>exact</i> <i>rfl</i></pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="23"><b>example</b> : usotsukiRei .Umezaki := rfl</pre></div></div><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="24"><b>example</b> : seikakuRei .Neko = .Shojiki := <b>by</b>
+  <i>exact</i> <i>rfl</i></pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="24"><b>example</b> : seikakuRei .Neko = .Shojiki := rfl</pre></div></div></details></section>
+<section id="both"><div class="pagehead"><div class="num">08　性格の場合分け</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>正直者と嘘つき、両方になれる？</h2><p>ここでは、だれの性格かは気にしません。ある性格を一つ選んで <code>s</code> と呼びます。次の二つを同時に仮定してみましょう。</p><div class="rules"><div><b>仮定 h1</b>その性格は正直者だ。</div><div><b>仮定 h2</b>その性格は嘘つきだ。</div></div><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>両方にはなれないのに、両方とも仮定していいの？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>うん。どこでつじつまが合わなくなるか、見つけたいんだ。</p></div></aside><p>性格を作ったとき、選択肢は二つでした。<code>cases s</code> または <code>match s with</code> で、その二つを一つずつ調べます。どちらも矛盾するなら、調べ残しはありません。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="25"><b>theorem</b> not_both (s : Seikaku) (h1 : s = .Shojiki) (h2 : s = .Usotsuki) : False := <b>by</b>
+  <i>cases</i> s
+  · <i>contradiction</i>  <em>-- h2 が「正直者 ＝ 嘘つき」</em>
+  · <i>contradiction</i>  <em>-- h1 が「嘘つき ＝ 正直者」</em></pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="25"><b>theorem</b> not_both (s : Seikaku) (h1 : s = .Shojiki) (h2 : s = .Usotsuki) : False :=
+  <b>match</b> s <b>with</b>
+  | .Shojiki  =&gt; <b>nomatch</b> h2
+  | .Usotsuki =&gt; <b>nomatch</b> h1</pre></div></div><h3>一つ目のゴールを読む</h3><div class="out">h1 : Seikaku.Shojiki = Seikaku.Shojiki
+h2 : Seikaku.Shojiki = Seikaku.Usotsuki
+⊢ False</div><p>正直者の場合です。上の二つのうち、どちらが猫とひよこの練習と同じ形でしょうか。二つ目のゴールでは役割が入れ替わります。</p><div class="ask"><b>考えてみよう</b>今度は s が嘘つきの場合です。どちらの仮定が、どんな等式になりますか？</div><div class="pad">ここで付けた名前 <code>not_both</code> は、あとで使います。性格を一つと、二つの等式の証明を渡せば、矛盾の証明を返してくれます。</div></section>
+<section id="not"><div class="pagehead"><div class="num">09　否定の使い方</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>「そうではない」をどう使う？</h2><p>「猫は嘘つきだ」に「ということはない」を付けると、もう一つの命題になります。これを<b>否定</b>と呼びます。</p><pre data-block="26"><b>#check</b> Not
+<b>#check</b> Not nekoWaUsotsuki
+<b>#check</b> ¬nekoWaUsotsuki</pre><p><code>Not</code> は命題を一つ受け取って、命題を返す関数です。<code>Not P</code> と <code>¬P</code> は同じ意味です。では、否定の証明を持っていると、何ができるでしょう。</p><h3>「猫は嘘つきだ」と「そうではない」</h3><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="27"><b>example</b> (h : nekoWaUsotsuki) (hn : ¬nekoWaUsotsuki) : False := <b>by</b>
+  <i>apply</i> hn
+  <i>exact</i> h</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="27"><b>example</b> (h : nekoWaUsotsuki) (hn : ¬nekoWaUsotsuki) : False := hn h</pre></div></div><p><code>hn</code> の型は <code>¬nekoWaUsotsuki</code> です。「もし猫が嘘つきなら、矛盾する」と読みます。つまり、猫が嘘つきだという証明を渡せば、矛盾の証明を返してくれます。</p><h3>否定に証明を渡す</h3><div class="out">最初のゴール　　 ⊢ False
+apply hn の後　　 ⊢ nekoWaUsotsuki
+exact h の後　　  ゴールなし</div><p><code>apply hn</code> は、ゴールを示すのに <code>hn</code> を使う、と決める指示です。すると <code>hn</code> が必要とするものが、次のゴールになります。ちょうど <code>h</code> がその証明でした。タームでは、<code>hn</code> に <code>h</code> を渡すので <code>hn h</code> です。</p><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>「猫は嘘つきじゃない」だけで、もう矛盾なの？</p></div><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>それだけなら変じゃないよね。もう一つ、どんな証拠が要るかな？</p></div></aside></section>
+<section id="said"><div class="pagehead"><div class="num">10　「言った」とは</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>「言った」と「思った」</h2><div class="talk"><svg aria-hidden="true" class="face" viewBox="-102 -121 204 204"><use href="#cat"/></svg><p><small>猫</small>今日は雨だ。</p></div><p>猫が「今日は雨だ」と<b>思った</b>。猫が「今日は雨だ」と<b>言った</b>。心で思っていても、黙っていることはありますね。二つの文は、同じ人と同じ中身からできていますが、違うことを述べています。</p><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>心の中で思っただけでも、島のルールは使える？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>心の中はひみつだよ。島のルールを読み返すと、何て書いてある？</p></div></aside><h3>「言った」を関数にする</h3><pre data-block="28"><b>axiom</b> Junin.itta (j : Junin) (P : Prop) : Prop</pre><p>誰が言ったかを <code>j</code>、せりふの中身を <code>P</code> とします。返ってくるのは「その人がそう言った」という、もう一つの命題です。「思った」も同じ型で表せます。今回は「言った」だけを使います。</p><pre data-block="29"><b>open</b> Junin</pre><p><code>open Junin</code> と書くと、ここからは <code>Junin.itta</code> を <code>itta</code>、<code>Junin.seikaku</code> を <code>seikaku</code> と短く書けます。</p><pre data-block="30"><b>#check</b> itta
+<b>#check</b> itta .Neko
+<b>#check</b> itta .Neko (seikaku .Neko = .Shojiki)
+<b>#check</b> itta .Neko (seikaku .Hiyoko = .Usotsuki)
+<b>#check</b> itta .Neko (1 + 1 = 3)</pre><p>まず猫だけを渡すと、残りの型は <code>Prop → Prop</code>。「猫が『　』と言った」の空欄に命題を入れれば、文が完成します。</p><div class="ask"><b>考えてみよう</b>最後の三行を声に出して読んでみましょう。猫が自分の性格について話しているのは、どの行ですか？</div></section>
+<section id="words"><div class="pagehead"><div class="num">11　発言の証拠</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>猫が言えば、答えは変わる？</h2><div class="talk"><svg aria-hidden="true" class="face" viewBox="-102 -121 204 204"><use href="#cat"/></svg><p><small>猫</small>1 たす 1 は 3 だよ。</p></div><p>いまはルールを使わず、猫がそう言ったということだけを手がかりにします。私たちが持っているのは何の証明でしょうか。</p><h3>まずは発言をそのまま確認する</h3><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="31"><b>example</b> (h : itta .Neko (1 + 1 = 3)) : itta .Neko (1 + 1 = 3) := <b>by</b>
+  <i>exact</i> h</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="31"><b>example</b> (h : itta .Neko (1 + 1 = 3)) : itta .Neko (1 + 1 = 3) := h</pre></div></div><p>仮定もゴールも「猫が『1 + 1 = 3』と言った」です。何を言ったかを聞き取れていれば、これは示せます。</p><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>「3 って言った」は証明できたよ。じゃあ、答えも 3 なの？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>聞き取れたのは、せりふだよ。かっこの外を消して試してみよう。</p></div></aside><h3>今度は、かっこの中だけをゴールにする</h3><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="32"><b>example</b> (h : itta .Neko (1 + 1 = 3)) : 1 + 1 = 3 := <b>by</b>
+  <i>exact</i> h</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="32"><b>example</b> (h : itta .Neko (1 + 1 = 3)) : 1 + 1 = 3 := h</pre></div></div><p>この例はわざと失敗します。エラーが出たら、次の二つを見比べてみてください。試し終えたら、この例だけ消しておきましょう。</p><div class="out">手元の h の型　 itta .Neko (1 + 1 = 3)
+必要な型　　　  1 + 1 = 3</div><div class="ask"><b>考えてみよう</b>猫のせりふを信じるには、猫について、ほかに何がわかるとよいでしょうか？</div><div class="pad">猫がそう言ったことは、その言葉が本当だという証拠になるでしょうか。その判断に必要なのが、誰が本当のことを言うのかを定めた島のルールです。</div></section>
+<section id="rules"><div class="pagehead"><div class="num">12　二つのルール</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>ルールには何を渡せばいい？</h2><p>正直者が言ったことは本当。嘘つきが言ったことは嘘。この島の約束を二つ、Lean に伝えます。どちらの行も、同じ順番で四つのものを受け取ります。</p><pre data-block="33"><b>axiom</b> rule1 (j : Junin) (P : Prop)
+    (hSaid : itta j P) (hKind : seikaku j = .Shojiki) : P</pre><pre data-block="34"><b>axiom</b> rule2 (j : Junin) (P : Prop)
+    (hSaid : itta j P) (hKind : seikaku j = .Usotsuki) : ¬P</pre><table><tr><th>名前</th><th>渡すもの</th></tr><tr><td>j</td><td>話した住人</td></tr><tr><td>P</td><td>せりふの中身</td></tr><tr><td>hSaid</td><td>その人がそのせりふを言ったという証拠</td></tr><tr><td>hKind</td><td>その人が正直者だという証拠（上のルール）か、嘘つきだという証拠（下のルール）</td></tr></table><p>正直者のルールからは <code>P</code> の証明、嘘つきのルールからは <code>¬P</code> の証明が返ります。どちらのルールでも、性格を調べるのは<b>話した本人</b>です。</p><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>ルールに渡すもの、四つもあるの？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>前半は「だれが、何を」。後半は「言った証拠」と「性格の証拠」だよ。</p></div></aside><h3>二つだけ渡して止める</h3><pre data-block="35"><b>#check</b> rule1 .Neko (1 + 1 = 2)
+<b>#check</b> rule2 .Neko (1 + 1 = 3)</pre><p>たとえば上の行で残っているのは、次のような型です。読みやすいように表示を整えました。</p><div class="out">itta .Neko (1 + 1 = 2) →
+seikaku .Neko = .Shojiki →
+1 + 1 = 2</div><div class="ask"><b>考えてみよう</b>矢印を一つずつ「これを渡せば」と読んでみましょう。二つの証拠を渡し終えると、何が手に入りますか？</div></section>
+<section id="math"><div class="pagehead"><div class="num">13　ルールの使い方</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>計算しないで「1 + 1 = 2」を示す</h2><div class="talk"><svg aria-hidden="true" class="face" viewBox="-102 -121 204 204"><use href="#cat"/></svg><p><small>猫</small>1 たす 1 は 2 だよ。</p></div><p>今回は、猫が正直者だと教えてもらったことにします。足し算の答えを知らなくても、島のルールを使って確かめられるでしょうか。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="36"><b>example</b> (h : itta .Neko (1 + 1 = 2)) (k : seikaku .Neko = .Shojiki) :
+    1 + 1 = 2 := <b>by</b>
+  <i>apply</i> rule1 .Neko (1 + 1 = 2)
+  · <i>exact</i> h
+  · <i>exact</i> k</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="36"><b>example</b> (h : itta .Neko (1 + 1 = 2)) (k : seikaku .Neko = .Shojiki) :
+    1 + 1 = 2 := rule1 .Neko (1 + 1 = 2) h k</pre></div></div><p>猫とせりふを渡すと、あと二つの証明が必要です。タクティクでは <code>apply</code> の後、二つのゴールに <code>·</code> で順に答えます。タームでは同じ順に <code>h k</code> と書きます。</p><div class="out">① ⊢ itta .Neko (1 + 1 = 2)
+② ⊢ seikaku .Neko = .Shojiki</div><p><code>h</code> が一つ目、<code>k</code> が二つ目の証明です。最初の練習では計算して確かめた等式を、今度は違う理由から示せました。</p><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>さっきは rfl でできたよ。今度は何が違うの？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>今回は計算をお休みして、猫の言葉を信じていい理由を使ったんだ。</p></div></aside><h3>嘘つきの猫なら？</h3><p>今度は嘘つきの猫が「1 + 1 = 3」と言いました。「言ったことは本当ではない」と結論するには、どちらのルールを使いますか？</p><details class="answer"><summary>証明を開く</summary><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="37"><b>example</b> (h : itta .Neko (1 + 1 = 3)) (k : seikaku .Neko = .Usotsuki) :
+    1 + 1 ≠ 3 := <b>by</b>
+  <i>apply</i> rule2 .Neko (1 + 1 = 3)
+  · <i>exact</i> h
+  · <i>exact</i> k</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="37"><b>example</b> (h : itta .Neko (1 + 1 = 3)) (k : seikaku .Neko = .Usotsuki) :
+    1 + 1 ≠ 3 := rule2 .Neko (1 + 1 = 3) h k</pre></div></div></details><p><code>1 + 1 ≠ 3</code> は <code>¬(1 + 1 = 3)</code> と同じです。違うのは結論のほうで、発言と性格の証拠を順に渡す手順は同じです。</p></section>
+<section id="clash"><div class="pagehead"><div class="num">14　矛盾を見つける</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>せりふと性格が合わなかったら</h2><p>次の二つの練習では、つじつまが合わない状況を、わざと仮定します。どの二つが食い違うか、先に言葉で探しましょう。</p><h3>正直者の猫が「1 + 1 = 3」と言った</h3><p>まず、1 + 1 が 3 に等しいという証拠をもらえば矛盾する、という短い補題を用意します。補題は、あとで使うための小さな定理です。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="38"><b>theorem</b> ni_ne_san (h : 1 + 1 = 3) : False := <b>by</b>
+  <i>contradiction</i></pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="38"><b>theorem</b> ni_ne_san (h : 1 + 1 = 3) : False := <b>nomatch</b> h</pre></div></div><p>この補題を使って矛盾を示すと決めたら、次のゴールは <code>1 + 1 = 3</code> です。今度は何を使えばその等式が出てきますか？</p><details class="answer"><summary>証明を開く</summary><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="39"><b>example</b> (h : itta .Neko (1 + 1 = 3)) (k : seikaku .Neko = .Shojiki) :
+    False := <b>by</b>
+  <i>apply</i> ni_ne_san
+  <i>apply</i> rule1 .Neko (1 + 1 = 3)
+  · <i>exact</i> h
+  · <i>exact</i> k</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="39"><b>example</b> (h : itta .Neko (1 + 1 = 3)) (k : seikaku .Neko = .Shojiki) :
+    False := ni_ne_san (rule1 .Neko (1 + 1 = 3) h k)</pre></div></div></details><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>うそのせりふを書いたのに、どうしてエラーにならないの？</p></div><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>「もしそう言ったら」と仮定しただけだよ。そこから矛盾を探すんだ。</p></div></aside><h3>嘘つきの猫が「1 + 1 = 2」と言った</h3><p>猫が嘘つきなら、せりふを打ち消す証明がもらえます。「もし 1 + 1 = 2 なら矛盾する」ということです。では、その等式の証明はすでに知っていますか？</p><details class="answer"><summary>証明を開く</summary><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="40"><b>example</b> (h : itta .Neko (1 + 1 = 2)) (k : seikaku .Neko = .Usotsuki) :
+    False := <b>by</b>
+  <i>apply</i> rule2 .Neko (1 + 1 = 2)
+  · <i>exact</i> h
+  · <i>exact</i> k
+  · <i>exact</i> <i>rfl</i></pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="40"><b>example</b> (h : itta .Neko (1 + 1 = 2)) (k : seikaku .Neko = .Usotsuki) :
+    False := rule2 .Neko (1 + 1 = 2) h k rfl</pre></div></div></details><div class="pad">最後に渡す <code>rfl</code> が、いちばん最初に書いた足し算の証明です。ここでは、猫の言葉と計算結果が両立しないと示すために使いました。</div></section>
+<section id="birds"><div class="pagehead"><div class="num">15　ひよこの話</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>話したのは、どっち？</h2><div class="talk"><svg aria-hidden="true" class="face" viewBox="-102 -121 204 204"><use href="#cat"/></svg><p><small>猫</small>ひよこは嘘つきだ。</p></div><div class="talk"><svg aria-hidden="true" class="face" viewBox="-78 -85 156 156"><use href="#chick"/></svg><p><small>ひよこ</small>……。</p></div><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>ぼくの話をしてるのに、調べるのは猫の性格なの？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>うん。話したのは誰かな？　その人の性格がわからなかったらどうする？</p></div></aside><p>せりふの中にはひよこが登場します。でも、使うルールを決めるのは猫の性格です。ひよこが黙っていることからは何もわかりません。</p><h3>猫が正直者だと教わったら</h3><p>かっこの中の言葉を、そのまま取り出せます。ゴールと発言の中身が一致するところを見てください。</p><details class="answer"><summary>証明を開く</summary><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="41"><b>example</b> (h : itta .Neko (seikaku .Hiyoko = .Usotsuki))
+    (k : seikaku .Neko = .Shojiki) : seikaku .Hiyoko = .Usotsuki := <b>by</b>
+  <i>apply</i> rule1 .Neko (seikaku .Hiyoko = .Usotsuki)
+  · <i>exact</i> h
+  · <i>exact</i> k</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="41"><b>example</b> (h : itta .Neko (seikaku .Hiyoko = .Usotsuki))
+    (k : seikaku .Neko = .Shojiki) : seikaku .Hiyoko = .Usotsuki := rule1 .Neko (seikaku .Hiyoko = .Usotsuki) h k</pre></div></div></details><h3>猫が嘘つきだと教わったら</h3><p>同じせりふで、猫の性格だけを変えます。今度のゴールは「ひよこは嘘つきではない」です。ゴールに付いた否定を見つけましょう。</p><details class="answer"><summary>証明を開く</summary><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="42"><b>example</b> (h : itta .Neko (seikaku .Hiyoko = .Usotsuki))
+    (k : seikaku .Neko = .Usotsuki) : ¬(seikaku .Hiyoko = .Usotsuki) := <b>by</b>
+  <i>apply</i> rule2 .Neko (seikaku .Hiyoko = .Usotsuki)
+  · <i>exact</i> h
+  · <i>exact</i> k</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="42"><b>example</b> (h : itta .Neko (seikaku .Hiyoko = .Usotsuki))
+    (k : seikaku .Neko = .Usotsuki) : ¬(seikaku .Hiyoko = .Usotsuki) := rule2 .Neko (seikaku .Hiyoko = .Usotsuki) h k</pre></div></div></details></section>
+<section id="a"><div class="pagehead"><div class="num">16　問題 4(a)</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>猫は、こう言えるでしょうか？</h2><div class="talk"><svg aria-hidden="true" class="face" viewBox="-102 -121 204 204"><use href="#cat"/></svg><p><small>猫</small>私は嘘つきだ。</p></div><p>「私」を「猫」に置き換えます。さっきと違って、話した本人が話題にもなっています。猫がこう言ったと仮定し、二通りの性格を順に調べます。</p><div class="ask"><b>考えてみよう</b>猫が正直者なら、せりふから何がわかりますか？　嘘つきならどうですか？</div><details class="answer"><summary>証明を開く</summary><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="43"><b>example</b> (h : itta .Neko (seikaku .Neko = .Usotsuki)) : False := <b>by</b>
+  <i>cases</i> hKind : seikaku .Neko
+  · <i>apply</i> not_both (seikaku .Neko)
+    · <i>exact</i> hKind
+    · <i>apply</i> rule1 .Neko (seikaku .Neko = .Usotsuki)
+      · <i>exact</i> h
+      · <i>exact</i> hKind
+  · <i>apply</i> rule2 .Neko (seikaku .Neko = .Usotsuki)
+    · <i>exact</i> h
+    · <i>exact</i> hKind
+    · <i>exact</i> hKind</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="43"><b>example</b> (h : itta .Neko (seikaku .Neko = .Usotsuki)) : False :=
+  <b>match</b> hKind : seikaku .Neko <b>with</b>
+  | .Shojiki =&gt;
+    not_both (seikaku .Neko) hKind
+      (rule1 .Neko (seikaku .Neko = .Usotsuki) h hKind)
+  | .Usotsuki =&gt;
+    rule2 .Neko (seikaku .Neko = .Usotsuki) h hKind hKind</pre></div></div></details><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>hKind が二回出てきた！　一度使ってもなくならないの？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>うん。同じ証拠を何度使ってもいいよ。二回の使い道を比べてみよう。</p></div></aside><h3>同じ証拠を二度使っているのはなぜ？</h3><p>正直者の場合、ルールから「猫は嘘つきだ」が出ます。「猫は正直者だ」と合わせると、練習した <code>not_both</code> が使えます。</p><p>嘘つきの場合、ルールから「猫は嘘つきではない」が出ます。一度目の <code>hKind</code> は嘘つきのルールを使うため、二度目は、その否定に「猫は嘘つきだ」という証明を渡すために使います。</p><div class="pad">どちらの場合も矛盾しました。猫の性格はこの二通りで全部なので、島の決まりを守る猫は、こう言えません。</div></section>
+<section id="b"><div class="pagehead"><div class="num">17　問題 4(b1)</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>せりふが変わったら、猫は何者？</h2><div class="talk"><svg aria-hidden="true" class="face" viewBox="-102 -121 204 204"><use href="#cat"/></svg><p><small>猫</small>私たち二人のうち、少なくとも一人は嘘つきだ。</p></div><p>新しい問題です。二人とは猫とひよこのこと。前の問題の発言は忘れて、今のせりふだけを手がかりにします。</p><h3>「少なくとも一人」を示すには</h3><p>「猫が嘘つき、または、ひよこが嘘つき」と読み、真ん中に <code>∨</code> を書きます。両方が嘘つきの場合も含みます。たとえば猫が嘘つきだとわかれば、ひよこがどちらでも、一人は見つかりました。</p><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>ぼくが嘘つきなら、ひよこのことも調べなきゃだめ？</p></div><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>「少なくとも一人」だよね。猫だけで一人に数えられるかな？</p></div></aside><details class="answer"><summary>証明を開く</summary><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="44"><b>theorem</b> neko_is_shojiki (h : itta .Neko (seikaku .Neko = .Usotsuki ∨ seikaku .Hiyoko = .Usotsuki)) :
+    seikaku .Neko = .Shojiki := <b>by</b>
+  <i>cases</i> hKind : seikaku .Neko
+  · <i>exact</i> <i>rfl</i>
+  · <i>apply</i> False.elim
+    <i>apply</i> rule2 .Neko (seikaku .Neko = .Usotsuki ∨ seikaku .Hiyoko = .Usotsuki)
+    · <i>exact</i> h
+    · <i>exact</i> hKind
+    · <i>apply</i> Or.inl
+      <i>exact</i> hKind</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="44"><b>theorem</b> neko_is_shojiki (h : itta .Neko (seikaku .Neko = .Usotsuki ∨ seikaku .Hiyoko = .Usotsuki)) :
+    seikaku .Neko = .Shojiki :=
+  <b>match</b> hKind : seikaku .Neko <b>with</b>
+  | .Shojiki =&gt; rfl
+  | .Usotsuki =&gt;
+    False.elim
+      (rule2 .Neko (seikaku .Neko = .Usotsuki ∨ seikaku .Hiyoko = .Usotsuki)
+        h hKind (Or.inl hKind))</pre></div></div></details><p>正直者の場合、ゴールの左右が一致します。嘘つきの場合は、<code>False.elim</code> を使って、この場合に矛盾が起きることを示します。矛盾する場合は、結論の反例にはなりません。</p><p><code>Or.inl</code> は、左側の証明から「または」全体の証明を作ります。この場合、猫自身が「少なくとも一人」の例になります。それならせりふは本当になり、嘘つきのルールに反します。</p><div class="pad">これで猫が正直者だとわかりました。この結果を <code>neko_is_shojiki</code> という名前で、次の証明から使えます。</div></section>
+<section id="or"><div class="pagehead"><div class="num">18　「または」の練習</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>「または」の左側が消えたら？</h2><p>袋に赤い玉か青い玉が、少なくとも一つ入っています。赤い玉は一つもないとわかりました。何色の玉が入っていると言えるでしょう。</p><div class="rules"><div><b>命題 a</b>赤い玉が入っている。</div><div><b>命題 b</b>青い玉が入っている。</div></div><p>「赤か青が入っている」という証拠を <code>h</code>、「赤は入っていない」という証拠を <code>na</code> とします。今度は <code>cases</code> や <code>match</code> で、「または」の証明を作った二通りを調べます。</p><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="45"><b>example</b> (a b : Prop) (h : a ∨ b) (na : ¬a) : b := <b>by</b>
+  <i>cases</i> h <b>with</b>
+  | inl ha =&gt;
+    <i>apply</i> False.elim
+    <i>apply</i> na
+    <i>exact</i> ha
+  | inr hb =&gt;
+    <i>exact</i> hb</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="45"><b>example</b> (a b : Prop) (h : a ∨ b) (na : ¬a) : b :=
+  <b>match</b> h <b>with</b>
+  | .inl ha =&gt; False.elim (na ha)
+  | .inr hb =&gt; hb</pre></div></div><p><code>inl</code> の枝で受け取る <code>ha</code> は、赤い玉が入っている証拠です。これは <code>na</code> と矛盾します。<code>inr</code> の枝では、青い玉が入っている証拠 <code>hb</code> が手元に来ます。そのまま渡せばおしまいです。</p><h3>同じ型の定理を探す</h3><pre data-block="46"><b>#check</b> Or.resolve_left</pre><div class="out">Or.resolve_left {a b : Prop} (h : a ∨ b) (na : ¬a) : b</div><p>Lean に用意されているこの定理は、今の二つの証拠から右側を取り出します。波かっこの中は、Lean が周りの式から補える引数です。</p><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>赤と青が両方入ってたら、「赤か青」は間違い？</p></div><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>両方でもいいよ。じゃあ「赤はない」とわかったら、何色が残る？</p></div></aside></section>
+<section id="b2"><div class="pagehead"><div class="num">19　問題 4(b2)</div><a class="play" target="_blank" rel="noopener" href="https://live.lean-lang.org/">ここまでを Lean Web で開く ↗</a></div><h2>ひよこは、ひとことも話していない</h2><div class="talk"><svg aria-hidden="true" class="face" viewBox="-78 -85 156 156"><use href="#chick"/></svg><p><small>ひよこ</small>……。</p></div><aside class="chat" aria-label="ふたりの勉強タイム"><div class="voice chick"><svg viewBox="-78 -85 156 156" aria-hidden="true"><use href="#chick"/></svg><p><span class="speaker">ひよこ</span>ぼくは何も言ってないよ。何を手がかりにするの？</p></div><div class="voice cat"><svg viewBox="-102 -121 204 204" aria-hidden="true"><use href="#cat"/></svg><p><span class="speaker">猫</span>さっき、ぼくが正直者だってわかったよね。じゃあ、ぼくのせりふは？</p></div></aside><h3>必要な二つの証明を予想する</h3><p><code>Or.resolve_left</code> で左側を「猫は嘘つきだ」と指定します。必要なのは「猫かひよこが嘘つきだ」と「猫は嘘つきではない」の二つです。</p><details class="answer"><summary>証明を開く</summary><div class="pair" data-mode="tactic"><div class="switcher" role="group" aria-label="コードの書き方"><button type="button" aria-pressed="true">タクティク</button><button type="button" aria-pressed="false">ターム</button></div><div class="variant tac"><div class="printonly tag">タクティク</div><pre data-block="47"><b>theorem</b> hiyoko_is_usotsuki (h : itta .Neko (seikaku .Neko = .Usotsuki ∨ seikaku .Hiyoko = .Usotsuki)) :
+    seikaku .Hiyoko = .Usotsuki := <b>by</b>
+  <em>-- 「猫かひよこが嘘つき」と「猫は嘘つきではない」を順に示します。</em>
+  <i>apply</i> Or.resolve_left (a := seikaku .Neko = .Usotsuki)
+  · <i>apply</i> rule1 .Neko (seikaku .Neko = .Usotsuki ∨ seikaku .Hiyoko = .Usotsuki)
+    · <i>exact</i> h
+    · <i>apply</i> neko_is_shojiki
+      <i>exact</i> h
+  · <i>apply</i> not_both (seikaku .Neko)
+    <i>apply</i> neko_is_shojiki
+    <i>exact</i> h</pre></div><div class="variant term"><div class="printonly tag">ターム</div><pre data-block="47"><b>theorem</b> hiyoko_is_usotsuki (h : itta .Neko (seikaku .Neko = .Usotsuki ∨ seikaku .Hiyoko = .Usotsuki)) :
+    seikaku .Hiyoko = .Usotsuki :=
+  Or.resolve_left (a := seikaku .Neko = .Usotsuki)
+    (rule1 .Neko (seikaku .Neko = .Usotsuki ∨ seikaku .Hiyoko = .Usotsuki)
+      h (neko_is_shojiki h))
+    (not_both (seikaku .Neko) (neko_is_shojiki h))</pre></div></div></details><p>一つ目には正直者のルールを使います。二つ目には、正直者と嘘つきの両方にはなれないという補題を使います。どちらにも、猫が正直者だという一つ前の問題の結果が必要でした。</p><h3>せりふに戻って答え合わせ</h3><p>猫は正直者で、ひよこは嘘つき。すると「少なくとも一人は嘘つきだ」は本当です。正直者の猫がそう言っても、つじつまが合います。</p><div class="ask"><b>考えてみよう</b>ひよこが何も言わなかったのに、なぜ性格までわかったのでしょう。記号を使わずに説明してみましょう。</div></section></main><footer><a href="#">↑　最初に戻る</a></footer>
+<script>
+function updateLinks(){
+ const prefix=[];
+ for(const sec of document.querySelectorAll('main section')){
+  for(const el of sec.querySelectorAll('pre[data-block]')){
+   const pair=el.closest('.pair');
+   if(pair && (pair.dataset.mode==='term')!==el.parentElement.classList.contains('term'))continue;
+   if(!['17','32'].includes(el.dataset.block))prefix.push(el.textContent);
+  }
+  const link=sec.querySelector('.play');
+  if(link)link.href='https://live.lean-lang.org/#code='+encodeURIComponent(prefix.join('\n\n'));
+ }
+}
+for(const pair of document.querySelectorAll('.pair')){
+ const buttons=pair.querySelectorAll('button');
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+  pair.dataset.mode=i?'term':'tactic';
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  updateLinks();
+ }));
+}
+updateLinks();
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details:not([open])')];opened.forEach(el=>el.open=true)});
+addEventListener('afterprint',()=>opened.forEach(el=>el.open=false));
+function progress(){document.querySelector('#bar').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%'}
+addEventListener('scroll',progress);progress()
+</script></html>
